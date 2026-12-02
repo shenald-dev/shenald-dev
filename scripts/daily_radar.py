@@ -198,6 +198,13 @@ def update_readme():
     with open(README_PATH, "r", encoding="utf-8") as f:
         content = f.read()
 
+    today_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    if os.environ.get("SKIP_IF_SYNCED_TODAY", "").lower() == "true":
+        last_sync_match = re.search(r"Last Synced:\s*(\d{4}-\d{2}-\d{2})", content)
+        if last_sync_match and last_sync_match.group(1) == today_utc:
+            print(f"Already synced today ({today_utc} UTC). Skipping duplicate update.")
+            return
+
     # Step 1: Copilot
     quote, engine = try_copilot()
 

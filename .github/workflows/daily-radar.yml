@@ -2,8 +2,10 @@ name: Autonomous Daily Architecture Radar & Streak
 
 on:
   schedule:
-    # Runs everyday once at 00:17 UTC (around 05:47 AM Sri Lanka time)
-    - cron: "17 0 * * *"
+    # Off-peak primary run at 03:23 UTC (08:53 AM IST) to avoid 00:00 UTC GitHub cron congestion
+    - cron: "23 3 * * *"
+    # Backup safety-net run at 14:41 UTC (08:11 PM IST) in case GitHub drops/delays the primary cron
+    - cron: "41 14 * * *"
   workflow_dispatch:
   push:
     branches:
@@ -51,6 +53,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          SKIP_IF_SYNCED_TODAY: ${{ github.event_name == 'schedule' && 'true' || 'false' }}
         run: |
           python scripts/daily_radar.py
 
