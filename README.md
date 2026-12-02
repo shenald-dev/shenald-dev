@@ -87,7 +87,7 @@
 
 ---
 
-### 🚀 Autonomous Systems & AI Architecture
+###  Autonomous Systems & AI Architecture
 
 <table width="100%">
   <thead>
